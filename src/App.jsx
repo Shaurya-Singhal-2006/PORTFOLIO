@@ -14,6 +14,7 @@ import heroAnimation from './assets/hero-animation.webp'
 import heroFallback from './assets/hero section video.gif'
 import heroPoster from './assets/hero-poster.png'
 import shauryaLogo from './assets/shaurya-logo.svg'
+import cvFile from '../Shaurya_Singhal_CV.pdf'
 import './App.css'
 
 // Add or remove topics here. The Current Focus card rotates through this list.
@@ -195,7 +196,7 @@ function App() {
             <a className="hero-action hero-action-primary" href="#projects">
               Explore Projects <span aria-hidden="true">→</span>
             </a>
-            <a className="hero-action hero-action-secondary" href="/Shaurya-Singhal-CV.pdf" download="Shaurya-Singhal-CV.pdf">
+            <a className="hero-action hero-action-secondary" href={cvFile} download="Shaurya_Singhal_CV.pdf">
               Download CV <span aria-hidden="true">↓</span>
             </a>
           </div>
