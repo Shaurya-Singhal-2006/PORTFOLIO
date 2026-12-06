@@ -76,47 +76,74 @@
 .ag-skills-wrapper {
   width: 100%;
   max-width: 400px;
-  padding: 36px 28px;
+  padding: 36px 16px;
   opacity: 0;
   transform: translateX(-14px);
 }
 
 .ag-skills-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-start;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  justify-items: center;
+  gap: 16px 12px;
   margin-top: 0;
 }
 
 .ag-skill-logo {
   display: flex;
-  width: 68px;
-  height: 68px;
+  width: 100%;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 11px;
-  border: 1px solid rgba(133, 182, 250, .2);
-  border-radius: 14px;
+  gap: 7px;
+  padding: 0;
   background: transparent;
-  box-shadow: none;
   cursor: default;
-  transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), background .2s ease, border-color .2s ease;
+  transition: transform .25s cubic-bezier(.34, 1.56, .64, 1);
 }
 
-.ag-skill-logo img {
+.ag-skill-icon {
+  display: flex;
   width: 100%;
-  height: 100%;
+  max-width: 68px;
+  aspect-ratio: 1;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(133, 182, 250, .2);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .015);
+  transition: border-color .2s ease, background .2s ease;
+}
+
+.ag-skill-icon img {
+  width: 68%;
+  height: 68%;
+  flex: 0 0 auto;
   object-fit: contain;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .3));
   user-select: none;
   -webkit-user-drag: none;
 }
 
+.ag-skill-name {
+  max-width: 100%;
+  color: rgba(244, 241, 239, .78);
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  font-size: 12px;
+  font-weight: 550;
+  letter-spacing: .01em;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
 .ag-skill-logo:hover {
-  transform: translateY(-4px) scale(1.04);
+  transform: translateY(-3px);
+}
+
+.ag-skill-logo:hover .ag-skill-icon {
   border-color: rgba(133, 182, 250, .4);
-  background: transparent;
+  background: rgba(255, 255, 255, .025);
 }
 
 .ag-panel__overlay {
@@ -188,8 +215,9 @@
   }
 
   .ag-skills-wrapper { max-width: none; padding: 78px 18px 18px; }
-  .ag-skills-grid { gap: 10px; }
-  .ag-skill-logo { width: 52px; height: 52px; padding: 9px; }
+  .ag-skills-grid { gap: 12px 8px; }
+  .ag-skill-icon { border-radius: 13px; }
+  .ag-skill-name { font-size: 11px; }
   .ag-panel__label { bottom: 14px; left: 16px; }
   .ag-panel:not(.ag-panel--active) .ag-panel__label {
     top: 50%;
@@ -201,5 +229,6 @@
 @media (prefers-reduced-motion: reduce) {
   .ag-panel,
   .ag-panel__media,
-  .ag-skill-logo { will-change: auto; transition-duration: .01ms; }
+  .ag-skill-logo,
+  .ag-skill-icon { will-change: auto; transition-duration: .01ms; }
 }

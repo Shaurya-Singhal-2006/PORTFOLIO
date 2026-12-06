@@ -18,14 +18,16 @@ const DEFAULT_CATEGORIES = [
       { name: 'HTML5', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg' },
       { name: 'CSS3', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg' },
       { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg' },
-      { name: 'React', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg' }
+      { name: 'React', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg' },
+      { name: 'React Native', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/reactnative/reactnative-original.svg' }
     ]
   },
   { 
     label: 'Database', 
     skills: [
       { name: 'SQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg' },
-      { name: 'MongoDB', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg' } 
+      { name: 'MongoDB', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg' },
+      { name: 'PostgreSQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg' }
     ]
   },
   { 
@@ -243,7 +245,10 @@ const SkillsAccordion = ({
                   <div className="ag-skills-grid">
                     {item.skills.map((skill, idx) => (
                       <div key={idx} className="ag-skill-logo" title={skill.name}>
-                        <img src={skill.icon} alt={skill.name} loading="lazy" decoding="async" draggable="false" />
+                        <span className="ag-skill-icon">
+                          <img src={skill.icon} alt="" aria-hidden="true" loading="lazy" decoding="async" draggable="false" />
+                        </span>
+                        <span className="ag-skill-name">{skill.name}</span>
                       </div>
                     ))}
                   </div>

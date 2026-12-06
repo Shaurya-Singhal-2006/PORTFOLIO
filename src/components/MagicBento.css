@@ -77,7 +77,9 @@
   height: 100%;
   padding: 10px 28px 0;
   object-fit: contain;
-  object-position: center bottom;
+  object-position: center center;
+  transform: translateX(6%) scale(1.6);
+  transform-origin: center center;
   pointer-events: none;
   filter:
     drop-shadow(0 0 9px rgba(59, 130, 246, .3))
@@ -91,13 +93,13 @@
 }
 
 .magic-bento-card--small:nth-child(2) {
-  grid-column: 1;
-  grid-row: 2;
+  grid-column: 4;
+  grid-row: 1;
 }
 
 .magic-bento-card--small:nth-child(4) {
-  grid-column: 4;
-  grid-row: 1;
+  grid-column: 1;
+  grid-row: 2;
 }
 
 .magic-bento-card--small:nth-child(5) {
@@ -184,15 +186,20 @@
   min-height: 0;
   translate: 0 -50%;
   color: rgba(245, 248, 255, .92);
-  font-size: clamp(25px, 2.4vw, 32px);
+  font-size: clamp(14px, 1.4vw, 18px);
   font-weight: 700;
   line-height: 1.25;
   text-align: center;
 }
 
-.magic-bento-card--learning .magic-bento-card__learning-shine {
+.magic-bento-card__role-highlight {
+  color: #70adff;
+}
+
+.magic-bento-card__learning-copy {
   display: block;
-  text-align: center;
+  width: 100%;
+  min-width: 0;
 }
 
 .magic-bento-card--achievements .magic-bento-card__content {
@@ -398,13 +405,13 @@
   }
 
   .magic-bento-card--small:nth-child(2) {
-    grid-column: 2;
-    grid-row: 2;
+    grid-column: 1;
+    grid-row: 3;
   }
 
   .magic-bento-card--small:nth-child(4) {
-    grid-column: 1;
-    grid-row: 3;
+    grid-column: 2;
+    grid-row: 2;
   }
 
   .magic-bento-card--small:nth-child(5) {
@@ -448,6 +455,9 @@
     aspect-ratio: auto;
     min-height: 132px;
   }
+
+  .magic-bento-card--small:nth-child(2) { grid-row: 4; }
+  .magic-bento-card--small:nth-child(4) { grid-row: 3; }
 
   .magic-bento-card--links {
     padding: 12px;
@@ -493,13 +503,13 @@
   }
 
   .magic-bento-card--small:nth-child(2) {
-    grid-column: 2;
-    grid-row: 2;
+    grid-column: 1;
+    grid-row: 3;
   }
 
   .magic-bento-card--small:nth-child(4) {
-    grid-column: 1;
-    grid-row: 3;
+    grid-column: 2;
+    grid-row: 2;
   }
 
   .magic-bento-card--small:nth-child(5) {

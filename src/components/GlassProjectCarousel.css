@@ -80,6 +80,22 @@
   object-fit: cover;
 }
 
+.glass-project-status {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  left: 14px;
+  padding: 7px 10px;
+  border: 1px solid rgba(121, 178, 255, .32);
+  border-radius: 999px;
+  background: rgba(13, 22, 35, .78);
+  color: #c5ddfb;
+  font: 600 10px/1 'Inter', 'Segoe UI', sans-serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  backdrop-filter: blur(12px);
+}
+
 .glass-photo-placeholder {
   display: grid;
   width: 100%;
@@ -114,7 +130,15 @@
   color: rgba(216, 224, 235, .68);
   font: 400 13px/1.6 'Inter', 'Segoe UI', sans-serif;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+.glass-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
 }
 
 .glass-btn {
@@ -123,7 +147,7 @@
   width: fit-content;
   align-items: center;
   gap: 9px;
-  margin-top: 4px;
+  margin-top: 0;
   padding: 0 13px;
   border: 1px solid rgba(121, 178, 255, .25);
   border-radius: 999px;
@@ -139,6 +163,22 @@
   border-color: rgba(121, 178, 255, .58);
   background: rgba(80, 145, 235, .16);
   color: #fff;
+}
+
+.glass-btn--primary {
+  border-color: transparent;
+  background: #80b5ff;
+  color: #101722;
+  font-weight: 650;
+  box-shadow: 0 8px 26px rgba(70, 137, 230, .25);
+}
+
+.glass-btn--primary:hover,
+.glass-btn--primary:focus-visible {
+  border-color: transparent;
+  background: #a1caff;
+  color: #101722;
+  box-shadow: 0 12px 32px rgba(70, 137, 230, .36);
 }
 
 .glass-btn:focus-visible,
@@ -179,11 +219,7 @@
 .glass-nav-btn:disabled { cursor: default; opacity: .32; }
 
 @media (min-width: 1000px) {
-  .glass-card { flex-basis: calc((100% - 40px) / 3); }
-}
-
-@media (min-width: 1000px) and (max-width: 1267px) {
-  .glass-card { flex-basis: min(calc((100% - 40px) / 3), 360px); }
+  .glass-card { flex-basis: min(calc((100% - 100px) / 3), 360px); }
 }
 
 @media (min-width: 1268px) {

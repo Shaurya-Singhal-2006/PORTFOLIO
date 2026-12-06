@@ -2,7 +2,6 @@
 
 import { useRef, useEffect, useCallback, useState } from 'react';
 import { gsap } from 'gsap';
-import ShinyText from './ShinyText.jsx';
 import './MagicBento.css';
 
 const DEFAULT_PARTICLE_COUNT = 12;
@@ -34,9 +33,9 @@ const cardData = [
   },
   {
     color: 'transparent',
-    description: 'Add what you are exploring right now.',
+    description: 'Add your current role here.',
     learning: true,
-    label: 'CURRENT FOCUS',
+    label: 'CURRENT ROLE',
     size: 'small'
   },
   {
@@ -121,14 +120,15 @@ const LearningCardContent = ({ items, fallback }) => {
 
   return (
     <p ref={itemRef} className="magic-bento-card__description magic-bento-card__learning-item">
-      <ShinyText
-        text={currentItem}
-        className="magic-bento-card__learning-shine"
-        color="#a6a6a6"
-        shineColor="#ffffff"
-        speed={1.7}
-        spread={90}
-      />
+      <span className="magic-bento-card__learning-copy">
+        {typeof currentItem === 'string'
+          ? currentItem.split(/(Technical Member|Open Community)/g).map((part, index) => (
+            part === 'Technical Member' || part === 'Open Community'
+              ? <span className="magic-bento-card__role-highlight" key={`${part}-${index}`}>{part}</span>
+              : part
+          ))
+          : currentItem}
+      </span>
     </p>
   );
 };
@@ -147,7 +147,7 @@ const AchievementList = ({ items }) => (
 const renderCardContent = (card, learningItems, achievements) => card.imageOnly ? (
   <img
     className="magic-bento-card__portrait"
-    src="/profile-portrait.webp"
+    src="/profile-portrait.png"
     alt="Shaurya Singhal wearing a dark suit and glasses"
     decoding="async"
   />

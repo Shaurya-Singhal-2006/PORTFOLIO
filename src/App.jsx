@@ -17,8 +17,8 @@ import shauryaLogo from './assets/shaurya-logo.svg'
 import cvFile from '../Shaurya_Singhal_CV.pdf'
 import './App.css'
 
-// Add or remove topics here. The Current Focus card rotates through this list.
-const CURRENTLY_LEARNING = ['React Native', 'PostgreSQL',]
+// Update this value to change the current role shown in the About card.
+const CURRENT_ROLE = ['Currently serving as a Technical Member at UPES Open Community']
 // Edit this list to change the achievement shown in the bento card.
 const ACHIEVEMENTS = ['Applied for 3 Patents']
 
@@ -220,7 +220,7 @@ function App() {
             />
           </h2>
           <MagicBento
-            learningItems={CURRENTLY_LEARNING}
+            learningItems={CURRENT_ROLE}
             achievements={ACHIEVEMENTS}
             glowColor="37, 99, 235"
             spotlightRadius={260}

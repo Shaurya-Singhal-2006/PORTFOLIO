@@ -1,23 +1,28 @@
 import { useRef, useEffect, useState } from 'react';
+import sortnestPreview from '../assets/sortnest-preview.png';
+import lendLoopPreview from '../assets/lendloop-preview.png';
+import forkRepoAutoFetchPreview from '../assets/fork-repo-auto-fetch-preview.png';
 import './GlassProjectCarousel.css';
 
-// Replace these examples with project titles, descriptions, images, and demo links.
 const DEFAULT_PROJECTS = [
   {
-    title: 'Project One',
-    description: 'Add a short introduction to one of your projects.',
+    title: 'SORTNEST',
+    description: 'A local PowerShell tool that sorts loose Downloads files and folders into tidy categories, with preview and undo.',
+    image: sortnestPreview,
+    repoLink: 'https://github.com/Shaurya-Singhal-2006/SortNest'
   },
   {
-    title: 'Project Two',
-    description: 'Share what you built and the tools you used.',
+    title: 'FORK SYNC',
+    description: 'Generate a GitHub Actions workflow to sync your fork with upstream, on a schedule or on demand. Choose the source repository and branch.',
+    image: forkRepoAutoFetchPreview,
+    demoLink: 'https://shaurya-singhal-2006.github.io/FORK-REPO-AUTO-FETCH/',
+    repoLink: 'https://github.com/Shaurya-Singhal-2006/FORK-REPO-AUTO-FETCH'
   },
   {
-    title: 'Project Three',
-    description: 'Add a concise description of the problem it solves.',
-  },
-  {
-    title: 'Project Four',
-    description: 'Replace this card with another project from your portfolio.',
+    title: 'LENDLOOP',
+    description: 'A community lending app for apartments, hostels, offices, and colleges. Share items, borrow from neighbours, or post requests on a Wanted board.',
+    image: lendLoopPreview,
+    status: 'In progress'
   }
 ];
 
@@ -93,6 +98,7 @@ export const GlassProjectCarousel = ({
                   <span>PROJECT {String(i + 1).padStart(2, '0')}</span>
                 </div>
               )}
+              {project.status && <span className="glass-project-status">{project.status}</span>}
             </div>
 
             <footer className="glass-info">
@@ -100,25 +106,31 @@ export const GlassProjectCarousel = ({
               <p className="glass-description" title={project.description}>
                 {project.description}
               </p>
-              {project.demoLink && (
-                <a
-                  className="glass-btn"
-                  href={project.demoLink}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  View project
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </a>
-              )}
-              {!project.demoLink && (
-                <button className="glass-btn" type="button" disabled>
-                  Demo link coming soon
-                </button>
-              )}
+              <div className="glass-card-actions">
+                {project.repoLink && (
+                  <a className="glass-btn" href={project.repoLink} target="_blank" rel="noreferrer">
+                    GitHub repo
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </a>
+                )}
+                {project.demoLink && (
+                  <a className="glass-btn glass-btn--primary" href={project.demoLink} target="_blank" rel="noreferrer">
+                    Live app
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </a>
+                )}
+                {!project.demoLink && !project.repoLink && (
+                  <button className="glass-btn" type="button" disabled>
+                    {project.status === 'In progress' ? 'In progress' : 'Demo link coming soon'}
+                  </button>
+                )}
+              </div>
             </footer>
           </article>
         ))}
