@@ -428,14 +428,6 @@ html {
   margin: 0 auto;
 }
 
-.about-eyebrow {
-  margin: 0 0 12px;
-  color: #78adff;
-  font: 600 12px/1.4 'Inter', 'Segoe UI', sans-serif;
-  letter-spacing: .18em;
-  text-align: center;
-}
-
 .about-title {
   margin: 0 0 24px;
   color: #f5f7fb;
@@ -601,10 +593,6 @@ html {
   50% {
     background-position: 100% 50%;
   }
-}
-
-.animated-gradient-text.with-border {
-  padding: .35rem .75rem;
 }
 
 @media (max-width: 640px) {

@@ -2,6 +2,7 @@
 
 import { useRef, useEffect, useCallback, useState } from 'react';
 import { gsap } from 'gsap';
+import profilePortrait from '../../assets/images/about/profile-portrait.png';
 import './MagicBento.css';
 
 const DEFAULT_PARTICLE_COUNT = 12;
@@ -147,7 +148,7 @@ const AchievementList = ({ items }) => (
 const renderCardContent = (card, learningItems, achievements) => card.imageOnly ? (
   <img
     className="magic-bento-card__portrait"
-    src="/profile-portrait.png"
+    src={profilePortrait}
     alt="Shaurya Singhal wearing a dark suit and glasses"
     decoding="async"
   />
