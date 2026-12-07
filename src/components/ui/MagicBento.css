@@ -597,6 +597,146 @@
   box-shadow: 0 0 18px var(--blue-glow);
 }
 
+/* Tablet layout keeps all five cards aligned in a two-column grid. */
+@media (max-width: 1024px) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      'bio bio'
+      'profile role'
+      'links achievements';
+    grid-template-rows: auto;
+    grid-auto-rows: auto;
+    gap: clamp(.75rem, 1.8vw, 1rem);
+    width: 100%;
+  }
+
+  .magic-bento-card--large,
+  .magic-bento-card--small,
+  .magic-bento-card--small:nth-child(1),
+  .magic-bento-card--small:nth-child(2),
+  .magic-bento-card--small:nth-child(4),
+  .magic-bento-card--small:nth-child(5) {
+    grid-column: auto;
+    grid-row: auto;
+    aspect-ratio: auto;
+    min-height: clamp(14rem, 27vw, 18rem);
+  }
+
+  .magic-bento-card--bio { grid-area: bio; min-height: 0; }
+  .magic-bento-card--image-only { grid-area: profile; aspect-ratio: 4 / 3; }
+  .magic-bento-card--learning { grid-area: role; }
+  .magic-bento-card--links { grid-area: links; }
+  .magic-bento-card--achievements { grid-area: achievements; }
+
+  .magic-bento-card--bio .magic-bento-card__content {
+    margin-top: clamp(.5rem, 1.5vw, 1rem);
+  }
+
+  .magic-bento-card__bio {
+    font-size: clamp(.9375rem, 1.55vw, 1rem);
+    line-height: 1.6;
+    gap: clamp(.65rem, 1.4vw, .9rem);
+  }
+
+  .magic-bento-card__bio strong,
+  .magic-bento-card__bio span {
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .magic-bento-card__bio span { font-weight: inherit; }
+
+  .magic-bento-card__label,
+  .magic-bento-card--links .magic-bento-card__title {
+    font-size: clamp(.8rem, 1.3vw, .85rem);
+  }
+
+  .magic-bento-card--links {
+    padding: clamp(1rem, 2.4vw, 1.5rem);
+  }
+
+  .magic-bento-card--links .magic-bento-card__content { gap: clamp(.75rem, 2vw, 1rem); }
+  .magic-bento-card__links { gap: clamp(.65rem, 1.8vw, .9rem); }
+
+  .magic-bento-card__link {
+    min-height: 3rem;
+    gap: clamp(.625rem, 1.8vw, .875rem);
+    font-size: clamp(1.05rem, 4.5vw, 1.15rem);
+  }
+
+  .magic-bento-card__link svg {
+    width: 1.625rem;
+    height: 1.625rem;
+  }
+
+  .magic-bento-card__learning-item,
+  .magic-bento-card__achievement {
+    font-size: clamp(1.125rem, 2.2vw, 1.25rem);
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .magic-bento-card__portrait {
+    transform: translateX(3%) scale(1.35);
+  }
+}
+
+@media (max-width: 480px) {
+  .card-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'bio'
+      'profile'
+      'role'
+      'links'
+      'achievements';
+    gap: clamp(.75rem, 3.5vw, 1rem);
+  }
+
+  .magic-bento-card--large,
+  .magic-bento-card--small,
+  .magic-bento-card--small:nth-child(1),
+  .magic-bento-card--small:nth-child(2),
+  .magic-bento-card--small:nth-child(4),
+  .magic-bento-card--small:nth-child(5) {
+    grid-column: 1;
+    grid-row: auto;
+    width: 100%;
+    min-height: 0;
+  }
+
+  .magic-bento-card--bio { padding: clamp(1rem, 4vw, 1.25rem); }
+  .magic-bento-card--image-only { aspect-ratio: 4 / 3; }
+  .magic-bento-card--learning,
+  .magic-bento-card--achievements { min-height: clamp(10.5rem, 42vw, 12rem); }
+  .magic-bento-card--links { min-height: 0; padding: clamp(1rem, 4vw, 1.25rem); }
+
+  .magic-bento-card__bio {
+    font-size: clamp(.9375rem, 4vw, 1rem);
+    line-height: 1.6;
+    gap: clamp(.65rem, 3vw, .85rem);
+  }
+
+  .magic-bento-card--links .magic-bento-card__content { gap: .75rem; }
+  .magic-bento-card__links { gap: clamp(.625rem, 3vw, .875rem); }
+
+  .magic-bento-card__link {
+    min-height: 3rem;
+    font-size: clamp(1.05rem, 4.5vw, 1.15rem);
+  }
+
+  .magic-bento-card__link svg { width: 1.625rem; height: 1.625rem; }
+
+  .magic-bento-card__learning-item,
+  .magic-bento-card__achievement {
+    font-size: clamp(1.125rem, 4.8vw, 1.25rem);
+    line-height: 1.4;
+  }
+
+  .magic-bento-card__portrait { transform: translateX(2%) scale(1.35); }
+}
+
 /* Global spotlight styles */
 .global-spotlight {
   mix-blend-mode: screen;
