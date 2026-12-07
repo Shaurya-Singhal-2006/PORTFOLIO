@@ -203,8 +203,8 @@
   }
 
   .ag-panel--active {
-    flex-basis: 300px;
-    min-height: 300px;
+    flex-basis: 360px;
+    min-height: 360px;
   }
 
   .accordion-gallery .ag-panel__media {
@@ -214,11 +214,15 @@
     height: var(--ag-media-size);
   }
 
-  .ag-skills-wrapper { max-width: none; padding: 78px 18px 18px; }
+  .ag-skills-wrapper { max-width: none; padding: 58px 16px 18px; }
   .ag-skills-grid { gap: 12px 8px; }
   .ag-skill-icon { border-radius: 13px; }
   .ag-skill-name { font-size: 11px; }
   .ag-panel__label { bottom: 14px; left: 16px; }
+  .ag-panel--active .ag-panel__label {
+    top: 14px;
+    bottom: auto;
+  }
   .ag-panel:not(.ag-panel--active) .ag-panel__label {
     top: 50%;
     bottom: auto;
