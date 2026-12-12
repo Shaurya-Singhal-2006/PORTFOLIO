@@ -576,6 +576,10 @@ html {
   padding: 0 .06em .12em;
 }
 
+@media (min-width: 900px) {
+  .hero-wordmark { transform: translate(56px, -50%); }
+}
+
 @media (max-width: 640px) {
   .hero-media {
     object-position: 76% center;

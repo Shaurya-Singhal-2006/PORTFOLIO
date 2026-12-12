@@ -55,6 +55,73 @@ function App() {
   }, [])
 
   useEffect(() => {
+    if (
+      !window.matchMedia('(any-pointer: fine)').matches ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) return undefined
+
+    let currentY = window.scrollY
+    let velocity = 0
+    let frame = 0
+    let previousScrollBehavior = ''
+
+    const restoreScrollBehavior = () => {
+      document.documentElement.style.scrollBehavior = previousScrollBehavior
+    }
+
+    const animateScroll = () => {
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
+      currentY += velocity
+
+      if (currentY <= 0) {
+        currentY = 0
+        velocity = 0
+      } else if (currentY >= maxScroll) {
+        currentY = maxScroll
+        velocity = 0
+      }
+
+      window.scrollTo(0, currentY)
+      velocity *= 0.9
+
+      if (Math.abs(velocity) < 0.35) {
+        frame = 0
+        restoreScrollBehavior()
+        return
+      }
+
+      frame = window.requestAnimationFrame(animateScroll)
+    }
+
+    const handleWheel = event => {
+      if (event.defaultPrevented || event.ctrlKey || !event.deltaY) return
+      if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return
+      if (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable="true"]')) return
+
+      const startY = frame ? currentY : window.scrollY
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
+      if ((startY === 0 && event.deltaY < 0) || (startY >= maxScroll && event.deltaY > 0)) return
+
+      event.preventDefault()
+      if (!frame) {
+        currentY = startY
+        velocity = 0
+        previousScrollBehavior = document.documentElement.style.scrollBehavior
+        document.documentElement.style.scrollBehavior = 'auto'
+      }
+      velocity = Math.max(-36, Math.min(36, velocity + event.deltaY * 0.075))
+      if (!frame) frame = window.requestAnimationFrame(animateScroll)
+    }
+
+    window.addEventListener('wheel', handleWheel, { passive: false })
+    return () => {
+      window.removeEventListener('wheel', handleWheel)
+      if (frame) window.cancelAnimationFrame(frame)
+      restoreScrollBehavior()
+    }
+  }, [])
+
+  useEffect(() => {
     const query = window.matchMedia(COMPACT_VIEW_QUERY)
     const updateViewport = () => setIsCompactViewport(query.matches)
     updateViewport()
