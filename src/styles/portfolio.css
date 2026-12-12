@@ -1018,3 +1018,40 @@ html {
       #000 100%);
   }
 }
+
+@media (max-width: 899px) {
+  .projects-title .text-content .projects-title-highlight {
+    background-color: var(--shiny-color, #70adff);
+    background-image: linear-gradient(
+      110deg,
+      var(--shiny-color, #70adff) 0%,
+      var(--shiny-color, #70adff) 44%,
+      var(--shiny-highlight, #e6f2ff) 50%,
+      var(--shiny-color, #70adff) 56%,
+      var(--shiny-color, #70adff) 100%
+    );
+    background-size: 240% 100%;
+    background-position: 150% center;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: projects-title-single-sweep var(--shiny-duration, 3.4s) linear infinite;
+  }
+
+  .projects-title .text-content .projects-title-highlight::after { display: none; }
+}
+
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) {
+  .projects-title .text-content .projects-title-highlight {
+    background: none;
+    color: var(--shiny-color, #70adff);
+    -webkit-text-fill-color: var(--shiny-color, #70adff);
+    animation: none;
+  }
+}
+
+@keyframes projects-title-single-sweep {
+  from { background-position: 150% center; }
+  to { background-position: -50% center; }
+}
