@@ -26,6 +26,7 @@ function ShinyText({
   return (
     <span
       className={classes}
+      data-text={text}
       style={{
         '--shiny-color': color,
         '--shiny-highlight': shineColor,
