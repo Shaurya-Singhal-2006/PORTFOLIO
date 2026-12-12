@@ -472,6 +472,23 @@
   }
 }
 
+@media (max-width: 767px) {
+  .magic-bento-card__links { gap: 4px; }
+
+  .magic-bento-card__link {
+    width: max-content;
+    min-height: 40px;
+    gap: 10px;
+    padding-inline: 8px;
+    font-size: 15px;
+  }
+
+  .magic-bento-card__link svg {
+    width: 17px;
+    height: 17px;
+  }
+}
+
 @media (min-width: 768px) and (max-width: 999px) {
   .card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -12,7 +12,7 @@ import Projects from './sections/Projects.jsx'
 import './styles/portfolio.css'
 
 const PAGE_PARTICLE_COLORS = ['#ffffff', '#edf4ff', '#bfdcff', '#8abaff']
-const COMPACT_VIEW_QUERY = '(max-width: 640px), (max-height: 520px)'
+const COMPACT_VIEW_QUERY = '(max-width: 899px), (max-height: 520px)'
 
 function App() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -86,7 +86,7 @@ function App() {
       <div className="particle-scroll-space" aria-hidden="true" />
       <div className="particle-layer" id="particle-field" aria-hidden="true">
         <div className="particle-blend" />
-        <Particles className="hero-particles" particleColors={PAGE_PARTICLE_COLORS} particleCount={isCompactViewport ? 1200 : 2500} particleSpread={11} speed={0.1} particleBaseSize={isCompactViewport ? 48 : 66} alphaParticles pixelRatio={1} />
+        <Particles className="hero-particles" particleColors={PAGE_PARTICLE_COLORS} particleCount={isCompactViewport ? 1200 : 2500} particleSpread={11} speed={0.1} particleBaseSize={isCompactViewport ? 92 : 66} alphaParticles pixelRatio={1} />
       </div>
       <SiteFooter />
     </main>

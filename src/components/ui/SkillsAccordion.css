@@ -220,7 +220,7 @@
   .ag-skill-name { font-size: 11px; }
   .ag-panel__label { bottom: 14px; left: 16px; }
   .ag-panel--active .ag-panel__label {
-    top: 14px;
+    top: 42px;
     bottom: auto;
   }
   .ag-panel:not(.ag-panel--active) .ag-panel__label {

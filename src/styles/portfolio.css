@@ -845,7 +845,7 @@ html {
   .site-header.is-scrolled {
     min-height: 68px;
     padding-inline: 18px;
-    background: #0b0b0c;
+    background: transparent;
     box-shadow: 0 1px 0 rgba(255, 255, 255, .07);
   }
 
@@ -856,9 +856,9 @@ html {
     transform: none;
     border: 0;
     border-radius: 0;
-    background: #0b0b0c;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+    background: rgba(8, 9, 12, .78);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
   }
 
   .site-name,
@@ -1011,12 +1011,35 @@ html {
     backdrop-filter: blur(10px);
   }
 
-  .scroll-cue { display: none; }
+  .scroll-cue {
+    display: flex;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+    gap: 9px;
+    font-size: 13px;
+  }
+  .scroll-mouse { width: 25px; height: 42px; }
   .about-section, .skills-section, .projects-section { scroll-margin-top: 68px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .scroll-mouse span {
     animation: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .hero-particles {
+    -webkit-mask-image: linear-gradient(to bottom,
+      rgba(0, 0, 0, .52) 0,
+      rgba(0, 0, 0, .52) calc(100svh - 180px),
+      rgba(0, 0, 0, .78) 100svh,
+      #000 calc(100svh + 140px),
+      #000 100%);
+    mask-image: linear-gradient(to bottom,
+      rgba(0, 0, 0, .52) 0,
+      rgba(0, 0, 0, .52) calc(100svh - 180px),
+      rgba(0, 0, 0, .78) 100svh,
+      #000 calc(100svh + 140px),
+      #000 100%);
   }
 }
