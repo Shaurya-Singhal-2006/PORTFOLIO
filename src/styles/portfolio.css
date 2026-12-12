@@ -574,25 +574,6 @@ html {
 
 .projects-title-highlight {
   padding: 0 .06em .12em;
-  background: linear-gradient(105deg, #83b8ff 5%, #c4e2ff 48%, #5d9cff 88%);
-  background-size: 200% 100%;
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  animation: projects-title-shine 6s ease-in-out infinite;
-}
-
-@keyframes projects-title-shine {
-
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
 }
 
 @media (max-width: 640px) {
@@ -641,12 +622,6 @@ html {
 
   .projects-title {
     margin-bottom: 28px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .projects-title-highlight {
-    animation: none;
   }
 }
 
@@ -1024,23 +999,6 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .scroll-mouse span {
     animation: none;
-  }
-}
-
-.projects-title-highlight-mobile { display: none; }
-
-@media (max-width: 899px) {
-  .projects-title-highlight { display: none; }
-  .projects-title-highlight-mobile {
-    display: inline-block;
-    padding: 0 .06em .12em;
-  }
-}
-
-@media (max-width: 899px) and (prefers-reduced-motion: reduce) {
-  .projects-title-highlight-mobile {
-    animation: none;
-    text-shadow: none;
   }
 }
 
