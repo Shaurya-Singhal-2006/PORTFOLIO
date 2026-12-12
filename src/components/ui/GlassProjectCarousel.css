@@ -235,10 +235,35 @@
   .glass-carousel-container { gap: 14px; }
   .glass-card {
     flex-basis: min(78%, 320px);
-    height: clamp(340px, 58svh, 420px);
+    height: clamp(500px, 72svh, 560px);
+    border-radius: 18px;
   }
-  .glass-card { height: 420px; border-radius: 18px; }
-  .glass-info { padding: 14px 18px 16px; }
+  .glass-img-wrapper { flex-basis: 48%; }
+  .glass-info { flex: 1 1 auto; gap: 8px; padding: 14px 18px 16px; }
+  .glass-description {
+    display: block;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+  }
+  .glass-card-actions {
+    display: grid;
+    width: 100%;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin-top: auto;
+  }
+  .glass-card-actions .glass-btn {
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+    gap: 5px;
+    padding-inline: 8px;
+    font-size: clamp(10px, 2.8vw, 12px);
+    white-space: nowrap;
+  }
+  .glass-card-actions .glass-btn svg { width: 14px; height: 14px; flex: none; }
   .glass-carousel-controls { justify-content: center; padding-top: 7px; }
 }
 

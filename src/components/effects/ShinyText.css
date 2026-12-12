@@ -29,30 +29,23 @@
   animation: none;
 }
 
-/* Keep the moving highlight bright and clipped to the letters on mobile browsers. */
+/* Use a colored glow on small screens to avoid dark gradient rendering on mobile browsers. */
 @media (max-width: 899px) {
   .shiny-text:not(.shiny-text--disabled) {
-    background-color: var(--shiny-color, #b5b5b5);
-    background-image: linear-gradient(
-      110deg,
-      var(--shiny-color, #b5b5b5) 0%,
-      var(--shiny-color, #b5b5b5) 42%,
-      var(--shiny-highlight, #fff) 50%,
-      var(--shiny-color, #b5b5b5) 58%,
-      var(--shiny-color, #b5b5b5) 100%
-    );
-    background-size: 240% 100%;
-    background-repeat: no-repeat;
+    background: none;
+    background-clip: border-box;
+    -webkit-background-clip: border-box;
     color: var(--shiny-color, #b5b5b5);
-    -webkit-text-fill-color: transparent;
-    animation-name: shiny-text-sweep;
+    -webkit-text-fill-color: var(--shiny-color, #b5b5b5);
+    animation-name: shiny-text-mobile-glow;
+    animation-timing-function: ease-in-out;
   }
 }
 
 @media (max-width: 899px) and (prefers-reduced-motion: reduce) {
   .shiny-text:not(.shiny-text--disabled) {
     animation: none;
-    background-position: center;
+    text-shadow: none;
   }
 }
 
@@ -67,4 +60,10 @@
 @keyframes shiny-text-sweep {
   from { background-position: 150% center; }
   to { background-position: -50% center; }
+}
+
+@keyframes shiny-text-mobile-glow {
+  0%,
+  100% { filter: brightness(1); text-shadow: 0 0 0 transparent; }
+  50% { filter: brightness(1.22); text-shadow: 0 0 12px var(--shiny-color, #70adff); }
 }
