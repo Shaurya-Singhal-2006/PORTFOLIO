@@ -63,6 +63,11 @@
     animation-timing-function: linear;
     animation-iteration-count: infinite;
   }
+
+  .shiny-text.projects-title-highlight::after {
+    left: .06em;
+    right: .06em;
+  }
 }
 
 @media (max-width: 899px) and (prefers-reduced-motion: reduce) {
