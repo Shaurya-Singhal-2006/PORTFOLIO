@@ -1,6 +1,8 @@
 import sortnestPreview from '../assets/images/projects/sortnest-preview.png'
 import lendLoopPreview from '../assets/images/projects/lendloop-preview.png'
 import forkRepoAutoFetchPreview from '../assets/images/projects/fork-repo-auto-fetch-preview.png'
+import cartBuddyPreview from '../assets/images/projects/cartbuddy-preview.png'
+import shelfCheckPreview from '../assets/images/projects/shelfcheck-preview.png'
 
 export const projects = [
   {
@@ -20,6 +22,18 @@ export const projects = [
     title: 'LENDLOOP',
     description: 'A community lending app for apartments, hostels, offices, and colleges. Share items, borrow from neighbours, or post requests on a Wanted board.',
     image: lendLoopPreview,
+    status: 'In progress'
+  },
+  {
+    title: 'CartBuddy',
+    description: 'Details coming soon.',
+    image: cartBuddyPreview,
+    status: 'In progress'
+  },
+  {
+    title: 'ShelfCheck',
+    description: 'Details coming soon.',
+    image: shelfCheckPreview,
     status: 'In progress'
   }
 ]
